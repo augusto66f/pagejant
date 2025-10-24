@@ -1,0 +1,277 @@
+/* Paleta de Cores (Dark Mode) */
+:root {
+    --laranja-principal: #FF5722; /* Laranja Vívido para destaque */
+    --laranja-claro: #FFA07A;    /* Laranja Salmão para detalhes */
+    --branco-texto: #F0F0F0;     /* Branco Suave para texto principal */
+    --branco-fundo: #FFFFFF;     /* Branco puro para elementos de contraste */
+    --preto-fundo: #121212;      /* Fundo Preto Sutil */
+    --preto-card: #1E1E1E;       /* Fundo de Card (pouco mais claro) */
+    --cinza-detalhe: #333333;    /* Linhas e separadores */
+    --verde-whats: #25D366;      /* Cor do WhatsApp */
+}
+
+/* Reset Básico */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Fonte moderna */
+    background-color: var(--preto-fundo);
+    color: var(--branco-texto);
+    line-height: 1.6;
+    transition: background-color 0.5s; /* Transição suave */
+}
+
+/* ---------------------------------- */
+/* 1. CABEÇALHO (HEADER) */
+/* ---------------------------------- */
+header {
+    background-color: var(--preto-card);
+    color: var(--branco-fundo);
+    padding: 30px 20px;
+    text-align: center;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4);
+    border-bottom: 3px solid var(--laranja-principal);
+}
+
+header h1 {
+    font-size: 3em;
+    color: var(--laranja-principal);
+    letter-spacing: 2px;
+    margin-bottom: 5px;
+}
+
+header p {
+    font-size: 1.1em;
+    color: var(--branco-texto);
+}
+
+main {
+    display: flex;
+    flex-wrap: wrap;
+    max-width: 1300px; /* Maior para um visual mais moderno */
+    margin: 40px auto;
+    padding: 0 20px;
+    gap: 30px; /* Espaço entre as colunas */
+}
+
+h2 {
+    color: var(--laranja-claro);
+    font-size: 2em;
+    margin-bottom: 25px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--cinza-detalhe);
+}
+
+/* ---------------------------------- */
+/* 2. SEÇÃO DE MENU E ITENS */
+/* ---------------------------------- */
+#menu {
+    flex: 2.5;
+}
+
+.item-pedido {
+    background-color: var(--preto-card);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    transition: transform 0.3s, box-shadow 0.3s;
+    border: 1px solid var(--cinza-detalhe);
+}
+
+.item-pedido:hover {
+    transform: translateY(-5px); /* Efeito de elevação */
+    box-shadow: 0 10px 20px rgba(255, 87, 34, 0.2); /* Sombra laranja */
+}
+
+.item-pedido img {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 2px solid var(--laranja-principal);
+}
+
+.item-info {
+    flex-grow: 1; /* Permite que as informações ocupem o espaço disponível */
+}
+
+.item-pedido h3 {
+    color: var(--laranja-principal);
+    font-size: 1.6em;
+    margin-bottom: 5px;
+}
+
+.item-pedido p {
+    font-size: 1em;
+    color: #AAAAAA; /* Cinza mais claro */
+}
+
+.item-pedido .preco {
+    font-weight: 700;
+    color: var(--laranja-claro);
+    font-size: 1.3em;
+    margin-top: 10px;
+}
+
+/* Contador de Quantidade */
+.contador {
+    display: flex;
+    align-items: center;
+    min-width: 120px;
+    padding: 5px;
+    border: 1px solid var(--laranja-principal);
+    border-radius: 50px; /* Contador arredondado */
+}
+
+.contador button {
+    background-color: transparent;
+    color: var(--laranja-principal);
+    border: none;
+    padding: 10px 15px;
+    font-size: 1.2em;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+    border-radius: 50%;
+}
+
+.contador button:hover {
+    background-color: var(--laranja-principal);
+    color: var(--branco-fundo);
+}
+
+.contador .quantidade {
+    font-size: 1.4em;
+    font-weight: 600;
+    margin: 0 10px;
+    min-width: 25px;
+    text-align: center;
+    color: var(--branco-texto);
+}
+
+/* ---------------------------------- */
+/* 3. CARRINHO (CART) */
+/* ---------------------------------- */
+#carrinho {
+    flex: 1;
+    background-color: var(--preto-card);
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+    align-self: flex-start;
+    border: 1px solid var(--cinza-detalhe);
+    position: sticky; /* Fica fixo ao rolar */
+    top: 20px;
+}
+
+#carrinho h2 {
+    color: var(--branco-fundo);
+    border-bottom-color: var(--laranja-principal);
+}
+
+#lista-pedido {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 20px;
+    border-bottom: 1px dashed var(--cinza-detalhe);
+    padding-bottom: 15px;
+}
+
+#lista-pedido li {
+    padding: 10px 0;
+    font-size: 1.1em;
+    color: var(--branco-texto);
+    border-top: 1px dotted rgba(255, 255, 255, 0.1);
+}
+
+#total-pedido {
+    font-size: 1.6em;
+    font-weight: bold;
+    color: var(--laranja-principal);
+    margin-bottom: 30px;
+    text-align: center;
+    padding: 10px;
+    background-color: rgba(255, 87, 34, 0.1);
+    border-radius: 6px;
+}
+
+#finalizar-pedido {
+    background-color: var(--verde-whats);
+    color: var(--branco-fundo);
+    border: none;
+    padding: 18px 25px;
+    font-size: 1.3em;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    width: 100%;
+    box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+    transition: background-color 0.3s, transform 0.1s;
+}
+
+#finalizar-pedido:hover:not(:disabled) {
+    background-color: #128C7E;
+    transform: translateY(-2px);
+}
+
+#finalizar-pedido:disabled {
+    background-color: var(--cinza-detalhe);
+    color: #888;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+/* ---------------------------------- */
+/* 4. RODAPÉ (FOOTER) */
+/* ---------------------------------- */
+footer {
+    text-align: center;
+    padding: 15px;
+    margin-top: 40px;
+    background-color: var(--preto-card);
+    color: #666;
+    font-size: 0.9em;
+    border-top: 1px solid var(--cinza-detalhe);
+}
+
+/* ---------------------------------- */
+/* 5. RESPONSIVIDADE (MOBILE) */
+/* ---------------------------------- */
+@media (max-width: 992px) {
+    main {
+        flex-direction: column;
+        margin-top: 20px;
+    }
+
+    #carrinho {
+        order: -1; /* Coloca o carrinho antes do menu no mobile */
+        width: 100%;
+        margin-bottom: 20px;
+        position: static; /* Remove o sticky no mobile */
+    }
+
+    .item-pedido {
+        flex-direction: column;
+        align-items: flex-start;
+        text-align: left;
+    }
+    
+    .item-pedido img {
+        width: 100%;
+        height: auto;
+        max-height: 200px;
+    }
+    
+    .contador {
+        margin-top: 15px;
+        align-self: center; /* Centraliza o contador */
+    }
+}
